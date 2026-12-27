@@ -291,6 +291,25 @@ a {
   margin-top: 34px;
 }
 
+.hero-sample-note {
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Warm gold remains on dark surfaces; use a deeper tone on light paper. */
+.promise .section-kicker,
+.series .section-kicker,
+.friends-section .section-kicker,
+.about .section-kicker,
+.story-section .section-kicker,
+.reading-section .section-kicker,
+.policy .section-kicker,
+.readaloud-after .section-kicker {
+  color: #76551b;
+}
+
 .button {
   display: inline-flex;
   min-height: 56px;
@@ -438,14 +457,18 @@ a {
 }
 
 .reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 700ms ease, transform 700ms ease;
-}
-
-.reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+/* Content is visible even if JavaScript or IntersectionObserver is unavailable. */
+.reveal.is-visible {
+  animation: reveal-in 700ms ease both;
+}
+
+@keyframes reveal-in {
+  from { opacity: 0.85; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 
 .promise {
@@ -959,8 +982,8 @@ a {
 }
 
 .detail-night { --detail-bg: linear-gradient(140deg, #071d29, #123b48 58%, #335246); }
-.detail-morning { --detail-bg: linear-gradient(140deg, #34553d, #809558 55%, #cbb66a); }
-.detail-spring { --detail-bg: linear-gradient(140deg, #2a5549, #60907c 56%, #b5b77e); }
+.detail-morning { --detail-bg: linear-gradient(140deg, #34553d, #52683b 55%, #695722); }
+.detail-spring { --detail-bg: linear-gradient(140deg, #2a5549, #3f695a 56%, #58623c); }
 
 .breadcrumb {
   display: flex;
@@ -1017,7 +1040,7 @@ a {
 .detail-intro {
   max-width: 35em;
   margin: 24px 0 0;
-  color: rgba(255, 255, 255, 0.76);
+  color: rgba(255, 255, 255, 0.94);
   font-size: 17px;
   line-height: 2;
 }
@@ -1049,8 +1072,8 @@ a {
 }
 
 .detail-note {
-  color: rgba(255, 255, 255, 0.58);
-  font-size: 11px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 12px;
 }
 
 .story-section {
@@ -1117,7 +1140,7 @@ a {
 .reading-card span {
   display: block;
   margin-bottom: 12px;
-  color: var(--coral);
+  color: #9b513d;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -1201,7 +1224,7 @@ a {
   .section-heading > p:last-child,
   .friends-heading > p:last-child {
     max-width: none;
-    white-space: nowrap;
+    white-space: normal;
   }
 }
 
@@ -1255,8 +1278,34 @@ a {
     padding: 82px 0;
   }
 
+  html {
+    scroll-padding-top: 124px;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+    padding-block: 10px 4px;
+  }
+
   .main-nav {
-    display: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 100%;
+    gap: 0 8px;
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .main-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 4px;
   }
 
   .hero-grid {
