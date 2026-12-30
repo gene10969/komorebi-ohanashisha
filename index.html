@@ -93,6 +93,33 @@
     .renewal-notice strong { display: block; color: #123B35; font-size: 1.05rem; }
     .renewal-notice small { display: block; font-size: 0.83rem; margin-top: 2px; }
 
+
+    /* New character portraits, sourced from the approved 2×2 transparent sheet. */
+    .character-face {
+      display: block;
+      aspect-ratio: 1;
+      background-color: #f7f1e4;
+      background-image: url("./assets/images/character-faces-renewal-20261231.png");
+      background-size: 200% 200%;
+      background-repeat: no-repeat;
+    }
+    .character-face--fuu { background-position: left top; }
+    .character-face--mimi { background-position: right top; }
+    .character-face--koko { background-position: left bottom; }
+    .character-face--popo { background-position: right bottom; }
+    .fuu-face-panel {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1443 / 967;
+      padding: 16px;
+      background: #f7f1e4;
+      box-sizing: border-box;
+    }
+    .fuu-face-panel .character-face { width: min(64%, 340px); }
+    .friend-portrait.character-face {
+      border-radius: 18px;
+      background-color: #f7f1e4;
+    }
   </style>
 
   <script src="./assets/analytics-config.js?v=20260804-2"></script>
@@ -233,7 +260,7 @@
     <section class="fuu-section section">
       <div class="shell fuu-grid">
         <figure class="scene-card">
-          <img src="./assets/images/character-fuu-crop.jpg?v=20260811" alt="夜空を飛ぶモモンガのフウ" width="1443" height="967" loading="lazy" decoding="async">
+          <div class="fuu-face-panel"><div class="character-face character-face--fuu" role="img" aria-label="青いスカーフをまいたモモンガのフウ"></div></div>
           <figcaption>こわくても、今日できる小さな一歩を見つけるフウ。</figcaption>
         </figure>
         <div class="fuu-copy">
@@ -258,17 +285,17 @@
         </div>
         <div class="friends-grid">
           <article class="friend-card">
-            <div class="friend-portrait friend-mimi"><img src="./assets/images/character-mimi-master.jpg" alt="うさぎのミミ" width="2400" height="1800" loading="lazy" decoding="async"></div>
+            <div class="friend-portrait character-face character-face--mimi" role="img" aria-label="うさぎのミミ"></div>
             <h3>ミミ</h3>
             <p>フウのたいせつなおともだち。</p>
           </article>
           <article class="friend-card">
-            <div class="friend-portrait friend-popo"><img src="./assets/images/character-popo-master.jpg" alt="ふくろうのポポせんせい" width="2400" height="1800" loading="lazy" decoding="async"></div>
+            <div class="friend-portrait character-face character-face--popo" role="img" aria-label="ふくろうのポポせんせい"></div>
             <h3>ポポせんせい</h3>
             <p>みんなを見守る、もりようちえんのせんせい。</p>
           </article>
           <article class="friend-card">
-            <div class="friend-portrait friend-koko"><img src="./assets/images/character-koko-master.jpg" alt="フウのおともだちのココ" width="2400" height="1800" loading="lazy" decoding="async"></div>
+            <div class="friend-portrait character-face character-face--koko" role="img" aria-label="リスのココ"></div>
             <h3>ココ</h3>
             <p>フウといっしょに過ごす、森のおともだち。</p>
           </article>
