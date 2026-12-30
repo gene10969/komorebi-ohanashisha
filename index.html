@@ -81,6 +81,18 @@
       background: #E8D79B;
       color: #5A4617;
     }
+    /* 新版の制作中だけ表示するお知らせ */
+    .renewal-notice {
+      background: #F5EBD2;
+      color: #23453D;
+      border-bottom: 1px solid #D6C69B;
+      padding: 14px 0;
+      text-align: center;
+    }
+    .renewal-notice p { margin: 0; font-size: 0.95rem; line-height: 1.7; }
+    .renewal-notice strong { display: block; color: #123B35; font-size: 1.05rem; }
+    .renewal-notice small { display: block; font-size: 0.83rem; margin-top: 2px; }
+
   </style>
 
   <script src="./assets/analytics-config.js?v=20260804-2"></script>
@@ -103,6 +115,11 @@
   </header>
 
   <main id="main">
+    <aside class="renewal-notice" aria-label="リニューアルのお知らせ">
+      <div class="shell">
+        <p><strong>リニューアル準備中</strong>モモンガのフウ シリーズは、新しい絵でお届けするためリニューアル準備中です。<small>現在の絵本は引き続きAmazonでお読みいただけます。</small></p>
+      </div>
+    </aside>
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="shell hero-grid">
